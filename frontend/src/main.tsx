@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
-import CompanyOverview from './CompanyOverview'
+import CompanyOverview, { LearnPanel } from './CompanyOverview'
 import AskPanel from './AskPanel'
 import RiskProfile from './RiskProfile'
 import PriceChart from './PriceChart'
@@ -93,86 +93,112 @@ function App() {
   }
 
   return (
-    <main className="shell">
-      <header>
-        <span className="eyebrow">
-          TEAM 5 · FINANCIAL LITERACY SERVICE
-        </span>
-        <h1>Stock research dashboard</h1>
-        <p>Explore company information, historical prices, and news.</p>
+    <div className="app">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true">FL</span>
+            <span className="brand-text">
+              <strong>Financial Literacy Service</strong>
+              <span>Cited, governed answers for beginner investors</span>
+            </span>
+          </div>
+          <nav>
+            <span className="pill">Educational use · not investment advice</span>
+            <a href="http://localhost:8000/docs">API docs</a>
+          </nav>
+        </div>
       </header>
 
-      <section>
-        <article>
-          <h2>Explore a stock</h2>
+      <main className="shell">
+        <section className="card search-card">
+          <div>
+            <h1>Explore a stock</h1>
+            <p className="lede">
+              Load stored price history, company facts and a historical risk profile, then ask a question in plain
+              English below.
+            </p>
+          </div>
 
-          <form onSubmit={handleSubmit}>
-            <label htmlFor="symbol">Stock ticker </label>
-            <input
-              id="symbol"
-              value={symbol}
-              onChange={(event) => setSymbol(event.target.value)}
-              placeholder="Example: NVDA"
-              maxLength={15}
-              required
-              disabled={loading}
-            />
+          <form className="ticker-form" onSubmit={handleSubmit}>
+            <div className="field">
+              <label htmlFor="symbol">Stock ticker</label>
+              <input
+                id="symbol"
+                value={symbol}
+                onChange={(event) => setSymbol(event.target.value)}
+                placeholder="Example: NVDA"
+                maxLength={15}
+                required
+                disabled={loading}
+              />
+            </div>
             <button type="submit" disabled={loading}>
               {loading ? 'Loading...' : 'Load prices'}
             </button>
           </form>
 
-          <p role="status">{message}</p>
-
-          {loadedSymbol && (
-            <CompanyOverview key={loadedSymbol} symbol={loadedSymbol} />
+          {message && (
+            <p role="status" className="status">
+              {message}
+            </p>
           )}
+        </section>
 
-          {loadedSymbol && <RiskProfile symbol={loadedSymbol} />}
+        {loadedSymbol && prices.length > 0 && (
+          <section className="card">
+            <PriceChart key={loadedSymbol} symbol={loadedSymbol} />
 
-          {loadedSymbol && prices.length > 0 && <PriceChart key={loadedSymbol} symbol={loadedSymbol} />}
-
-          {prices.length > 0 && (
             <details className="price-table">
               <summary>Show the last {prices.length} daily bars as a table</summary>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', textAlign: 'left' }}>
-                <caption>Recent daily prices for {loadedSymbol}</caption>
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Open</th>
-                    <th>High</th>
-                    <th>Low</th>
-                    <th>Close</th>
-                    <th>Volume</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {prices.map((bar) => (
-                    <tr key={`${bar.symbol}-${bar.bar_date}`}>
-                      <td>{bar.bar_date}</td>
-                      <td>{Number(bar.open).toFixed(2)}</td>
-                      <td>{Number(bar.high).toFixed(2)}</td>
-                      <td>{Number(bar.low).toFixed(2)}</td>
-                      <td>{Number(bar.close).toFixed(2)}</td>
-                      <td>{Number(bar.volume).toLocaleString()}</td>
+              <div className="table-wrap">
+                <table className="data-table">
+                  <caption>Recent daily prices for {loadedSymbol}</caption>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Open</th>
+                      <th>High</th>
+                      <th>Low</th>
+                      <th>Close</th>
+                      <th>Volume</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {prices.map((bar) => (
+                      <tr key={`${bar.symbol}-${bar.bar_date}`}>
+                        <td>{bar.bar_date}</td>
+                        <td>{Number(bar.open).toFixed(2)}</td>
+                        <td>{Number(bar.high).toFixed(2)}</td>
+                        <td>{Number(bar.low).toFixed(2)}</td>
+                        <td>{Number(bar.close).toFixed(2)}</td>
+                        <td>{Number(bar.volume).toLocaleString()}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </details>
-          )}
-        </article>
-      </section>
+          </section>
+        )}
 
-      <AskPanel />
+        {loadedSymbol && (
+          <div className="insights">
+            <RiskProfile symbol={loadedSymbol} />
+            <CompanyOverview key={loadedSymbol} symbol={loadedSymbol} />
+          </div>
+        )}
 
-      <p className="note">
-        <a href="http://localhost:8000/docs">Open API documentation →</a>
-      </p>
-    </main>
+        {loadedSymbol && <LearnPanel />}
+
+        <AskPanel />
+
+        <p className="footer">
+          Team 5 · Databases and Cloud for AI · UNC Charlotte. Past prices and risk profiles describe what happened; they
+          are not a forecast or a recommendation.
+        </p>
+      </main>
+    </div>
   )
 }
 
