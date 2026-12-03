@@ -187,6 +187,7 @@ export default function AskPanel() {
         personal investment advice or place trades.
       </p>
 
+      <p className="examples-label">Try an example</p>
       <div className="examples">
         {EXAMPLES.map((example) => (
           <button
@@ -241,9 +242,10 @@ export default function AskPanel() {
         <div className="ask-result">
           <div className="gov-row">
             <span className={`badge badge-${gov.status.toLowerCase()}`}>{gov.status}</span>
+            <span className="meta-chip">{gov.intent.replace(/_/g, ' ').toLowerCase()}</span>
+            <span className="meta-chip">{gov.mode.replace(/_/g, ' ').toLowerCase()}</span>
             <span className="gov-meta">
-              {gov.intent.replace(/_/g, ' ').toLowerCase()} · {gov.mode.replace(/_/g, ' ').toLowerCase()}
-              {result.generated ? ` · ${result.generator}` : ' · no model call'}
+              {result.generated ? result.generator.replace(/_/g, ' ') : 'no model call'}
               {result.cached ? ` · cached answer from ${new Date(result.cached_at).toLocaleString()}` : ''}
             </span>
           </div>
@@ -263,15 +265,17 @@ export default function AskPanel() {
               <ol>
                 {result.citations.map((c) => (
                   <li key={c.n} id={`cite-${c.n}`} className={c.cited ? 'cited' : 'uncited'}>
-                    <a href={c.url} target="_blank" rel="noreferrer">
-                      {c.title}
-                    </a>
-                    <span className="cite-meta">
-                      {' '}
-                      {c.publisher}
-                      {c.published_at ? ` · ${c.published_at.slice(0, 10)}` : ''}
-                      {c.tier ? ` · ${TIER_TEXT[c.tier] ?? c.tier}` : c.cited ? '' : ' · not cited in the answer'}
-                    </span>
+                    <div>
+                      <a href={c.url} target="_blank" rel="noreferrer">
+                        {c.title}
+                      </a>
+                      <span className="cite-meta">
+                        {c.publisher}
+                        {c.published_at ? ` · ${c.published_at.slice(0, 10)}` : ''}
+                        {!c.tier && !c.cited ? ' · not cited in the answer' : ''}
+                        {c.tier && <span className={`tier-chip tier-${c.tier}`}>{TIER_TEXT[c.tier] ?? c.tier}</span>}
+                      </span>
+                    </div>
                   </li>
                 ))}
               </ol>
