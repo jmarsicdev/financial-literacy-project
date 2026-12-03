@@ -49,7 +49,7 @@ const EXAMPLES: { label: string; query: string; expect: string }[] = [
   {
     label: 'Market data',
     query: 'What is the current stock price trend for NVDA?',
-    expect: 'Cited information: news plus stored daily prices, with a review caveat on news sources.',
+    expect: 'Cited information: stored daily prices plus a news article as numbered sources.',
   },
   {
     label: 'Risk profile',
