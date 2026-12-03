@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 842" width="1240" height="842" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">System architecture</title><desc id="d">Layered architecture: application, AI and governance, data processing, storage, and external services.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7b8aa3"/></marker></defs>
+<rect width="1240" height="842" fill="#ffffff"/>
+<rect x="20" y="16" width="1160" height="132" rx="14" fill="#eaf2ff" stroke="#9db9ea"/>
+<text x="36" y="40" font-size="13" font-weight="800" letter-spacing="1.1" fill="#2455a6">APPLICATION</text>
+<rect x="40" y="50" width="350" height="84" rx="10" fill="#ffffff" stroke="#9db9ea" stroke-width="1.3"/>
+<text x="54" y="79" font-size="15.5" font-weight="700" fill="#172b4d">React dashboard</text>
+<text x="54" y="102" font-size="12.5" fill="#51607a">Nginx, port 5173. Price chart, company facts,</text>
+<text x="54" y="120" font-size="12.5" fill="#51607a">risk profile card, Ask panel</text>
+<rect x="425" y="50" width="350" height="84" rx="10" fill="#ffffff" stroke="#9db9ea" stroke-width="1.3"/>
+<text x="439" y="79" font-size="15.5" font-weight="700" fill="#172b4d">FastAPI backend</text>
+<text x="439" y="102" font-size="12.5" fill="#51607a">Port 8000. /ask, /price-bars, /risk-profiles,</text>
+<text x="439" y="120" font-size="12.5" fill="#51607a">/search/*, /ingest/*, /governance/*</text>
+<rect x="810" y="50" width="350" height="84" rx="10" fill="#ffffff" stroke="#9db9ea" stroke-width="1.3"/>
+<text x="824" y="79" font-size="15.5" font-weight="700" fill="#172b4d">Streamlit dashboard (alternative)</text>
+<text x="824" y="102" font-size="12.5" fill="#51607a">Same API: chat, prices and risk profile,</text>
+<text x="824" y="120" font-size="12.5" fill="#51607a">stored news</text>
+<line x1="390" y1="92" x2="425" y2="92" stroke="#7b8aa3" stroke-width="1.6" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<line x1="810" y1="92" x2="775" y2="92" stroke="#7b8aa3" stroke-width="1.6" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="20" y="164" width="1160" height="196" rx="14" fill="#f1ecff" stroke="#b9a6ea"/>
+<text x="36" y="188" font-size="13" font-weight="800" letter-spacing="1.1" fill="#5b3fb3">AI AND GOVERNANCE: THE /ASK PIPELINE INSIDE THE BACKEND</text>
+<rect x="40" y="200" width="262" height="112" rx="10" fill="#ffffff" stroke="#b9a6ea" stroke-width="1.3"/>
+<circle cx="64" cy="224" r="12" fill="#5b3fb3"/>
+<text x="64" y="229" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">1</text>
+<text x="84" y="229" font-size="15.5" font-weight="700" fill="#172b4d">Classify</text>
+<text x="54" y="252" font-size="12.5" fill="#51607a">Rule-based intent classifier</text>
+<text x="54" y="270" font-size="12.5" fill="#51607a">picks a mode: standard, cited,</text>
+<text x="54" y="288" font-size="12.5" fill="#51607a">safe redirect, or no generation</text>
+<rect x="326" y="200" width="262" height="112" rx="10" fill="#ffffff" stroke="#b9a6ea" stroke-width="1.3"/>
+<circle cx="350" cy="224" r="12" fill="#5b3fb3"/>
+<text x="350" y="229" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">2</text>
+<text x="370" y="229" font-size="15.5" font-weight="700" fill="#172b4d">Retrieve</text>
+<text x="340" y="252" font-size="12.5" fill="#51607a">SEC glossary, ontology query</text>
+<text x="340" y="270" font-size="12.5" fill="#51607a">expansion, pgvector search,</text>
+<text x="340" y="288" font-size="12.5" fill="#51607a">price row, Spark risk profile</text>
+<line x1="302" y1="256" x2="326" y2="256" stroke="#7b8aa3" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="612" y="200" width="262" height="112" rx="10" fill="#ffffff" stroke="#b9a6ea" stroke-width="1.3"/>
+<circle cx="636" cy="224" r="12" fill="#5b3fb3"/>
+<text x="636" y="229" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">3</text>
+<text x="656" y="229" font-size="15.5" font-weight="700" fill="#172b4d">Generate</text>
+<text x="626" y="252" font-size="12.5" fill="#51607a">Qwen2.5 writes a short answer</text>
+<text x="626" y="270" font-size="12.5" fill="#51607a">with a [n] marker on every</text>
+<text x="626" y="288" font-size="12.5" fill="#51607a">factual sentence</text>
+<line x1="588" y1="256" x2="612" y2="256" stroke="#7b8aa3" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="898" y="200" width="262" height="112" rx="10" fill="#ffffff" stroke="#b9a6ea" stroke-width="1.3"/>
+<circle cx="922" cy="224" r="12" fill="#5b3fb3"/>
+<text x="922" y="229" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">4</text>
+<text x="942" y="229" font-size="15.5" font-weight="700" fill="#172b4d">Govern</text>
+<text x="912" y="252" font-size="12.5" fill="#51607a">Advice guardrails, citation</text>
+<text x="912" y="270" font-size="12.5" fill="#51607a">validator, source tiers; one</text>
+<text x="912" y="288" font-size="12.5" fill="#51607a">rewrite, then fallback</text>
+<line x1="874" y1="256" x2="898" y2="256" stroke="#7b8aa3" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="40" y="340" font-size="12.5" font-weight="400" fill="#51607a" text-anchor="start">Output: answer + numbered citations + status (PASS, REVIEW, BLOCK, SKIPPED) + reasons. Repeat questions are served from the Redis answer cache.</text>
+<rect x="20" y="376" width="1160" height="132" rx="14" fill="#e8f7ef" stroke="#93cfae"/>
+<text x="36" y="400" font-size="13" font-weight="800" letter-spacing="1.1" fill="#1d6b3a">DATA PROCESSING</text>
+<rect x="40" y="410" width="350" height="84" rx="10" fill="#ffffff" stroke="#93cfae" stroke-width="1.3"/>
+<text x="54" y="439" font-size="15.5" font-weight="700" fill="#172b4d">Ingestion pipeline</text>
+<text x="54" y="462" font-size="12.5" fill="#51607a">Fetch, archive raw response, classify,</text>
+<text x="54" y="480" font-size="12.5" fill="#51607a">normalize, validate, deduplicate</text>
+<rect x="425" y="410" width="350" height="84" rx="10" fill="#ffffff" stroke="#93cfae" stroke-width="1.3"/>
+<text x="439" y="439" font-size="15.5" font-weight="700" fill="#172b4d">Embedding and indexing</text>
+<text x="439" y="462" font-size="12.5" fill="#51607a">Article chunks embedded locally with</text>
+<text x="439" y="480" font-size="12.5" fill="#51607a">MiniLM-L6 (384 dimensions)</text>
+<rect x="810" y="410" width="350" height="84" rx="10" fill="#ffffff" stroke="#93cfae" stroke-width="1.3"/>
+<text x="824" y="439" font-size="15.5" font-weight="700" fill="#172b4d">Apache Spark 3.5</text>
+<text x="824" y="462" font-size="12.5" fill="#51607a">Bronze / Silver / Gold Parquet, Spark SQL,</text>
+<text x="824" y="480" font-size="12.5" fill="#51607a">KMeans risk profiles per stock-quarter</text>
+<rect x="20" y="524" width="1160" height="132" rx="14" fill="#fff4e0" stroke="#e6c07a"/>
+<text x="36" y="548" font-size="13" font-weight="800" letter-spacing="1.1" fill="#8a5a00">STORAGE</text>
+<rect x="40" y="558" width="540" height="84" rx="10" fill="#ffffff" stroke="#e6c07a" stroke-width="1.3"/>
+<text x="54" y="587" font-size="15.5" font-weight="700" fill="#172b4d">PostgreSQL 16 + pgvector</text>
+<text x="54" y="610" font-size="12.5" fill="#51607a">raw_payloads, price_bars, ticker_metadata, search_results,</text>
+<text x="54" y="628" font-size="12.5" fill="#51607a">document_chunks, ontology tables, risk_profiles, gold_symbol_metrics</text>
+<rect x="605" y="558" width="262" height="84" rx="10" fill="#ffffff" stroke="#e6c07a" stroke-width="1.3"/>
+<text x="619" y="587" font-size="15.5" font-weight="700" fill="#172b4d">Redis 7</text>
+<text x="619" y="610" font-size="12.5" fill="#51607a">Answer cache; demo answers</text>
+<text x="619" y="628" font-size="12.5" fill="#51607a">loaded at startup</text>
+<rect x="892" y="558" width="268" height="84" rx="10" fill="#ffffff" stroke="#e6c07a" stroke-width="1.3"/>
+<text x="906" y="587" font-size="15.5" font-weight="700" fill="#172b4d">Parquet volume</text>
+<text x="906" y="610" font-size="12.5" fill="#51607a">Bronze, Silver, Gold datasets</text>
+<text x="906" y="628" font-size="12.5" fill="#51607a">and saved Spark models</text>
+<rect x="20" y="672" width="1160" height="132" rx="14" fill="#f1f3f6" stroke="#b8c0cc"/>
+<text x="36" y="696" font-size="13" font-weight="800" letter-spacing="1.1" fill="#475569">EXTERNAL SERVICES</text>
+<rect x="40" y="706" width="262" height="84" rx="10" fill="#ffffff" stroke="#b8c0cc" stroke-width="1.3"/>
+<text x="54" y="735" font-size="15.5" font-weight="700" fill="#172b4d">yfinance</text>
+<text x="54" y="758" font-size="12.5" fill="#51607a">Daily prices (full history),</text>
+<text x="54" y="776" font-size="12.5" fill="#51607a">company metadata</text>
+<rect x="326" y="706" width="262" height="84" rx="10" fill="#ffffff" stroke="#b8c0cc" stroke-width="1.3"/>
+<text x="340" y="735" font-size="15.5" font-weight="700" fill="#172b4d">Tavily</text>
+<text x="340" y="758" font-size="12.5" fill="#51607a">News and web search results</text>
+<text x="340" y="776" font-size="12.5" fill="#51607a"></text>
+<rect x="612" y="706" width="262" height="84" rx="10" fill="#ffffff" stroke="#b8c0cc" stroke-width="1.3"/>
+<text x="626" y="735" font-size="15.5" font-weight="700" fill="#172b4d">SEC Investor.gov</text>
+<text x="626" y="758" font-size="12.5" fill="#51607a">Glossary definitions, bundled</text>
+<text x="626" y="776" font-size="12.5" fill="#51607a">with the governance package</text>
+<rect x="898" y="706" width="262" height="84" rx="10" fill="#ffffff" stroke="#b8c0cc" stroke-width="1.3"/>
+<text x="912" y="735" font-size="15.5" font-weight="700" fill="#172b4d">Qwen2.5 model endpoint</text>
+<text x="912" y="758" font-size="12.5" fill="#51607a">Ollama (local) or Hugging Face,</text>
+<text x="912" y="776" font-size="12.5" fill="#51607a">OpenAI-compatible API</text>
+<line x1="600" y1="134" x2="600" y2="164" stroke="#7b8aa3" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="612" y="155" font-size="11.5" fill="#51607a" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">question</text>
+<line x1="407" y1="558" x2="407" y2="362" stroke="#7b8aa3" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="416" y="401" font-size="11.5" font-weight="400" fill="#51607a" text-anchor="start">evidence read from storage</text>
+<line x1="215" y1="494" x2="215" y2="558" stroke="#7b8aa3" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="227" y="530" font-size="11.5" fill="#51607a" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">writes</text>
+<line x1="520" y1="494" x2="520" y2="558" stroke="#7b8aa3" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="532" y="530" font-size="11.5" fill="#51607a" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">vectors</text>
+<line x1="985" y1="494" x2="985" y2="558" stroke="#7b8aa3" stroke-width="1.6" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<line x1="171" y1="706" x2="171" y2="658" stroke="#7b8aa3" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="457" y1="706" x2="457" y2="658" stroke="#7b8aa3" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="470" y="695" font-size="11.5" font-weight="400" fill="#51607a" text-anchor="start">HTTPS; every response is archived before it is used</text>
+<path d="M1160 748 L1206 748 L1206 156 L743 156 L743 200" fill="none" stroke="#7b8aa3" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="1224" y="452" font-size="11.5" fill="#51607a" text-anchor="middle" transform="rotate(-90 1224 452)">model call (HTTPS)</text>
+<text x="600" y="826" font-size="12" font-weight="400" fill="#51607a" text-anchor="middle">Six Docker Compose services: frontend, backend, db, redis, spark, and an optional ollama profile.</text>
+</svg>
