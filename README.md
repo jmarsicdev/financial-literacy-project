@@ -217,6 +217,6 @@ Each member's work is visible in the commit history and pull requests. Sprint re
 |---|---|
 | `README.md` | This document |
 | [docs/](docs/) | Architecture and data-flow diagrams, database schema, evaluation detail, sprint documentation, developer guide |
-| [presentation/](presentation/) | Final showcase poster |
+| [presentation/](presentation/) | Final showcase poster (PDF and slides) |
 | `backend/`, `frontend/`, `spark/`, `app.py` | Source code |
 | `docker-compose.yml`, `*/Dockerfile`, `scripts/`, `.env.example` | Deployment files |
